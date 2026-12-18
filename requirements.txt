@@ -1,5 +1,6 @@
 gradio
-scikit-learn
+spaces
+scikit-learn==1.8.0
 xgboost
 numpy
 pandas
