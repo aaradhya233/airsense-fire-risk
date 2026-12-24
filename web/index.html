@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AirSense: live fires in Northeast India</title>
+<meta name="description" content="Where satellites see fires in Northeast India right now, and where the weather makes them likely over the next six days.">
+<meta name="theme-color" content="#eadfcb">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b3361b' d='M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-4 2-7 2 1 3 2 3 4 1-2 2-5 1-9z'/%3E%3C/svg%3E">
+<link rel="preload" href="/web/vendor/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/web/vendor/maplibre-gl.css">
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true">
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.8 3.600 5.500 5.700 5.500 11a5.500 5.500 0 0 1-11 0c0-2.700 1.900-3.700 2-6.500 1.700.8 2.700 2 2.800 3.800C12.600 9.400 13 6.500 12 3z"/></symbol>
+  <symbol id="i-temp" viewBox="0 0 24 24"><path d="M10 13.500V5a2 2 0 1 1 4 0v8.500a4 4 0 1 1-4 0zM12 9v8"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3.500s6 6.300 6 10.700a6 6 0 0 1-12 0C6 9.800 12 3.500 12 3.500z"/></symbol>
+  <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 14a4 4 0 0 1 .5-8 5 5 0 0 1 9.500 1.500A3.300 3.300 0 0 1 17 14M8.500 17l-1 3M12.500 17l-1 3M16.500 17l-1 3"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 9h11a2.500 2.500 0 1 0-2.500-2.500M3 13h15a2.500 2.500 0 1 1-2.500 2.500M3 17h7a2 2 0 1 1-2 2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><path d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM16 16l4.500 4.500"/></symbol>
+  <symbol id="i-relief" viewBox="0 0 24 24"><path d="M2.500 19 9 7l4 7 2.500-4 6 9zM7.200 10.500l1.800 1.700 1.700-1.700"/></symbol>
+  <symbol id="i-sat" viewBox="0 0 24 24"><path d="m9.500 9.500 5 5 2.500-2.500-5-5zM8 11 4 7l3-3 4 4M16 13l4 4-3 3-4-4M8.500 15.500a4 4 0 0 1-4 4M8.500 15.500l2.500-2.500"/></symbol>
+  <symbol id="i-tilt" viewBox="0 0 24 24"><path d="m12 4 8 4.500v7L12 20l-8-4.500v-7zM4 8.500l8 4.500 8-4.500M12 13v7"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5.500M12 7.500v.2"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.500v13l10-6.500z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.500 6v12M15.500 6v12"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+
+<div id="map" role="region" aria-label="Map of Northeast India"></div>
+
+<aside id="panel" class="card">
+  <header>
+    <h1>AirSense</h1>
+    <p id="fresh" role="status">Connecting to the satellites…</p>
+  </header>
+  <section id="overview">
+    <div class="headline">
+      <strong id="count">–</strong>
+      <p id="count-text">Loading live fires</p>
+    </div>
+    <table id="states">
+      <thead><tr><th scope="col">State</th><th scope="col" id="col-fires">Fires</th><th scope="col">Fire weather</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <div class="legend">
+      <ol id="legend-levels" aria-label="Fire weather levels"></ol>
+      <div class="kinds" role="group" aria-label="Show on the map">
+        <button id="k-fire" aria-pressed="false" title="Show only fires"><i class="dot"></i>Fires</button>
+        <button id="k-steady" aria-pressed="false" title="Show only steady heat"><i class="ring"></i>Steady heat, likely industry</button>
+      </div>
+      <div id="sites" role="status"></div>
+    </div>
+  </section>
+  <section id="place" hidden></section>
+</aside>
+
+<div id="tools">
+  <form id="search" class="card" role="search">
+    <svg class="i"><use href="#i-search"/></svg>
+    <input id="q" type="search" placeholder="Find a place" aria-label="Find a place in the Northeast" autocomplete="off">
+    <ul id="hits" class="card" hidden></ul>
+  </form>
+  <div class="card buttons" role="group" aria-label="Map view">
+    <button id="b-relief" aria-pressed="true" title="Terrain"><svg class="i"><use href="#i-relief"/></svg><span>Terrain</span></button>
+    <button id="b-sat" aria-pressed="false" title="Satellite photo of the chosen day"><svg class="i"><use href="#i-sat"/></svg><span>Photo</span></button>
+    <button id="b-tilt" aria-pressed="false" title="Tilt the map"><svg class="i"><use href="#i-tilt"/></svg><span>3D</span></button>
+    <button id="b-info" title="About the data"><svg class="i"><use href="#i-info"/></svg><span>About</span></button>
+  </div>
+</div>
+
+<section id="strip" class="card" aria-label="Choose a day">
+  <button id="play" aria-label="Play the days"><svg class="i"><use href="#i-play"/></svg></button>
+  <div id="days" role="listbox" aria-label="Days" tabindex="0"></div>
+</section>
+
+<dialog id="about" class="card">
+  <button class="x" aria-label="Close"><svg class="i"><use href="#i-close"/></svg></button>
+  <h2>About the data</h2>
+  <div id="about-body"></div>
+</dialog>
+
+<script src="/web/vendor/maplibre-gl.js"></script>
+<script type="module" src="/web/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+__pycache__/
+.pytest_cache/
+training/data/
+.env
+docs/frames/

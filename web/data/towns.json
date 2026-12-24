@@ -1,0 +1,218 @@
+[
+{
+"name": "Guwahati",
+"lat": 26.184,
+"lon": 91.746,
+"major": true
+},
+{
+"name": "Silchar",
+"lat": 24.827,
+"lon": 92.798,
+"major": true
+},
+{
+"name": "Dibrugarh",
+"lat": 27.48,
+"lon": 94.908,
+"major": true
+},
+{
+"name": "Jorhat",
+"lat": 26.758,
+"lon": 94.203,
+"major": false
+},
+{
+"name": "Tezpur",
+"lat": 26.633,
+"lon": 92.8,
+"major": false
+},
+{
+"name": "Tinsukia",
+"lat": 27.489,
+"lon": 95.36,
+"major": false
+},
+{
+"name": "Dhubri",
+"lat": 26.019,
+"lon": 89.986,
+"major": false
+},
+{
+"name": "Diphu",
+"lat": 25.843,
+"lon": 93.431,
+"major": false
+},
+{
+"name": "Haflong",
+"lat": 25.165,
+"lon": 93.017,
+"major": false
+},
+{
+"name": "Bongaigaon",
+"lat": 26.477,
+"lon": 90.558,
+"major": false
+},
+{
+"name": "Itanagar",
+"lat": 27.087,
+"lon": 93.61,
+"major": true
+},
+{
+"name": "Tawang",
+"lat": 27.574,
+"lon": 91.795,
+"major": true
+},
+{
+"name": "Pasighat",
+"lat": 28.066,
+"lon": 95.327,
+"major": false
+},
+{
+"name": "Ziro",
+"lat": 27.595,
+"lon": 93.839,
+"major": false
+},
+{
+"name": "Tezu",
+"lat": 27.913,
+"lon": 96.129,
+"major": false
+},
+{
+"name": "Along",
+"lat": 28.17,
+"lon": 94.801,
+"major": false
+},
+{
+"name": "Bomdila",
+"lat": 27.265,
+"lon": 92.425,
+"major": false
+},
+{
+"name": "Khonsa",
+"lat": 27.017,
+"lon": 95.567,
+"major": false
+},
+{
+"name": "Imphal",
+"lat": 24.808,
+"lon": 93.944,
+"major": true
+},
+{
+"name": "Churachandpur",
+"lat": 24.334,
+"lon": 93.67,
+"major": false
+},
+{
+"name": "Ukhrul",
+"lat": 25.12,
+"lon": 94.364,
+"major": false
+},
+{
+"name": "Shillong",
+"lat": 25.569,
+"lon": 91.883,
+"major": true
+},
+{
+"name": "Tura",
+"lat": 25.514,
+"lon": 90.202,
+"major": true
+},
+{
+"name": "Jowai",
+"lat": 25.436,
+"lon": 92.191,
+"major": false
+},
+{
+"name": "Nongstoin",
+"lat": 25.517,
+"lon": 91.265,
+"major": false
+},
+{
+"name": "Aizawl",
+"lat": 23.729,
+"lon": 92.718,
+"major": true
+},
+{
+"name": "Lunglei",
+"lat": 22.892,
+"lon": 92.742,
+"major": false
+},
+{
+"name": "Saiha",
+"lat": 22.492,
+"lon": 92.981,
+"major": false
+},
+{
+"name": "Kohima",
+"lat": 25.675,
+"lon": 94.111,
+"major": true
+},
+{
+"name": "Dimapur",
+"lat": 25.912,
+"lon": 93.722,
+"major": false
+},
+{
+"name": "Mokokchung",
+"lat": 26.325,
+"lon": 94.518,
+"major": false
+},
+{
+"name": "Tuensang",
+"lat": 26.267,
+"lon": 94.824,
+"major": false
+},
+{
+"name": "Gangtok",
+"lat": 27.326,
+"lon": 88.612,
+"major": true
+},
+{
+"name": "Agartala",
+"lat": 23.836,
+"lon": 91.279,
+"major": true
+},
+{
+"name": "Dharmanagar",
+"lat": 24.367,
+"lon": 92.167,
+"major": false
+},
+{
+"name": "Udaipur",
+"lat": 23.533,
+"lon": 91.483,
+"major": false
+}
+]
